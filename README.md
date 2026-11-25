@@ -1,5 +1,9 @@
 # dsh-plugin-updater
 
+## 预览
+
+![dsh-plugin-updater](docs/preview.svg)
+
 > 让 dsh 的插件保持最新，并且**让本地开发的插件改完就能生效——不用重启 Harness**。
 
 [![npm](https://img.shields.io/npm/v/dsh-plugin-updater.svg)](https://www.npmjs.com/package/dsh-plugin-updater)
