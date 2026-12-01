@@ -37,6 +37,7 @@ fi
 TEST_FILES=(
 	test/semver.test.mjs
 	test/inventory.test.mjs
+	test/registry.test.mjs
 	test/watch.test.mjs
 	test/reload.test.mjs
 )

@@ -458,3 +458,23 @@ test("listInstalled: onlyEnabled=true skips registry lookups for disabled plugin
 		tree.cleanup();
 	}
 });
+
+test("profileDirOf: a ctx that gates `root` still resolves the profile", async (t) => {
+	if (!INV) return t.skip("MISSING lib/inventory.js");
+	const profileDirOf = INV.__internal?.profileDirOf;
+	if (typeof profileDirOf !== "function") return t.skip("MISSING lib/inventory.js#profileDirOf");
+
+	await t.test("does not propagate the Cordis inject error", () => {
+		// Cordis serves `root` through the inject chain and throws
+		// `cannot get property "root" without inject` when the fiber does not inject
+		// it. Probing it unguarded aborted profile resolution before argv, env and
+		// the desktop-profile fallbacks ran, so a Host that does not inject `root`
+		// saw an empty inventory and never reported an available update.
+		const ctx = { get() { throw new Error("no such service"); } };
+		Object.defineProperty(ctx, "root", {
+			get() { throw new Error('cannot get property "root" without inject'); },
+		});
+		const dir = profileDirOf(ctx);
+		assert.ok(dir === null || typeof dir === "string", `unexpected resolution: ${dir}`);
+	});
+});
